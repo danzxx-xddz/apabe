@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 // ================= KONFIGURASI =================
-const BOT_TOKEN = process.env.BOT_TOKEN || '9267771575:AAFPeI-sDnn7aqslM34LQW46hRRhXO-eAGg';
+const BOT_TOKEN = process.env.BOT_TOKEN || 'OTI2Nzc3MTU3NTpBQUhrd0JLNnN5dmZvWDFycXYxUG40TXFCUjU0bVBaazljRQ==';
 const OWNER_ID = Number(process.env.OWNER_ID) || 6621286522;
 const COOLDOWN_JAM = 24; // Durasi anti double-claim per user (dalam jam)
 // ===============================================
