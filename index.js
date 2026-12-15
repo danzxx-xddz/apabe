@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 // ================= KONFIGURASI =================
-const BOT_TOKEN = process.env.BOT_TOKEN || '';
+const BOT_TOKEN = process.env.BOT_TOKEN || 'OTI2Nzc3MTU3NTpBQUhrd0JLNnN5dmZvWDFycXYxUG40TXFCUjU0bVBaazljRQ==';
 const OWNER_ID = Number(process.env.OWNER_ID) || 6621286522;
 const COOLDOWN_JAM = 24; // Durasi anti double-claim per user (dalam jam)
 // ===============================================
@@ -52,40 +52,40 @@ function loadDB() {
   return JSON.parse(fs.readFileSync(DB_PATH, 'utf-8'));
 }
 
-function saveDB(data) {
-  fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2));
+fungsi  saveDB ( data )  {
+  fs.writeFileSync ( DB_PATH , JSON.stringify ( data , null , 2 ) ) ;​​​​
 }
 
 // ================= SCRAPER MULTI-WEBSITE =================
-async function scrapeFreeNumbers() {
-  const db = loadDB();
-  let baruDitambahkan = 0;
-  const logSumber = [];
+ fungsi  asinkron scrapeFreeNumbers ( )  {
+  const  db = loadDB ( ) ;
+  let  baruDitambahkan = 0 ;
+  const  logSumber = [ ] ;
 
-  const requests = TARGET_SOURCES.map(async (src) => {
-    try {
-      const { data: html } = await axios.get(src.url, {
-        timeout: 12000,
-        headers: {
-          'User-Agent':
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-          'Accept-Language': 'en-US,en;q=0.9'
+  const  requests = TARGET_SOURCES.map ( async ( src ) = >  {​
+    mencoba  {
+      const  {  data : html  } = await  axios . get ( src . url , {
+        batas waktu : 12000 ,
+        judul : {
+          'Agen Pengguna' :
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, seperti Gecko) Chrome/124.0.0.0 Safari/537.36' ,
+          'Terima-Bahasa' : 'en-US,en;q=0.9'
         }
-      });
+      } ) ;
 
-      const $ = cheerio.load(html);
-      const pageText = $('body').text();
+      const  $ = ceria . memuat ( html ) ;
+      const  pageText = $ ( 'body' ) . text ( ) ;
 
-      const regex =
-        src.kode === '+62'
+      konstanta  regex =
+        src.kode === ' +62 '
           ? /\+62[\s-]?\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,5}/g
-          : /\+856[\s-]?\d{2}[\s-]?\d{3,4}[\s-]?\d{3,4}/g;
+          : /\+856[\s-]?\d{2}[\s-]?\d{3,4}[\s-]?\d{3,4}/g ;
 
-      const matches = pageText.match(regex) || [];
-      const uniqueNumbers = [...new Set(matches.map((n) => n.replace(/[\s-]/g, '')))];
+      const  matches = pageText.match ( regex ) || [ ] ;​​
+      const  uniqueNumbers = [ ... new  Set ( matches . map ( ( n ) => n . replace ( /[\s-]/g , '' ) ) ) ] ;
 
-      let countSite = 0;
-      for (const nomor of uniqueNumbers) {
+      misalkan  countSite = 0 ;
+      untuk  ( konstanta  nomor  dari  uniqueNumbers )  {
         if (nomor.length >= 11 && nomor.length <= 15 && !db.history.includes(nomor)) {
           db.stok.push({
             negara: src.negara,
