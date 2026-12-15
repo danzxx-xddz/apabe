@@ -1,0 +1,39 @@
+name: Run Telegram Bot
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Otomatis menyala ulang setiap 6 jam
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Jalankan Bot (Maksimal 5.5 Jam per Sesi)
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          OWNER_ID: ${{ secrets.OWNER_ID }}
+        run: |
+          timeout 5.5h node index.js || true
+
+      - name: Simpan Perubahan Database JSON
+        run: |
+          git config --local user.email "bot@github.com"
+          git config --local user.name "GitHub Actions Bot"
+          git add database/gacha.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update stok dan klaim gacha" && git push)
